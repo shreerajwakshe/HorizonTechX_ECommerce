@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+<h1>Order #{{ order.id }}</h1>
+
+<div class="tracker">
+    {% for step in steps %}
+        <div class="step {% if step.done %}done{% endif %}">
+            <div class="circle">{% if step.done %}✔{% endif %}</div>
+            <p>{{ step.name }}</p>
+        </div>
+    {% endfor %}
+</div>
+
+<table>
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+    </tr>
+    {% for item in order.items.all %}
+    <tr>
+        <td>{{ item.product.icon }} {{ item.product.name }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.subtotal }}</td>
+    </tr>
+    {% endfor %}
+    <tr class="total-row">
+        <td colspan="3">Total</td>
+        <td>₹{{ order.total }}</td>
+    </tr>
+</table>
+
+<div class="box">
+    <h3>Delivery details</h3>
+    <p>{{ order.full_name }}</p>
+    <p>{{ order.address }}</p>
+    <p>Phone: {{ order.phone }}</p>
+    <p>Ordered on: {{ order.created_at|date:"d M Y, h:i A" }}</p>
+</div>
+
+<p><a href="{% url 'my_orders' %}">← Back to my orders</a></p>
+{% endblock %}
